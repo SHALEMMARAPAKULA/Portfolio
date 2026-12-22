@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume — Marapakula Shalem Raju | Full Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #09090B;
+      color: #111827;
+      line-height: 1.48;
+      padding: 0 1rem 3rem;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      max-width: 820px;
+      margin: 0 auto 1.25rem;
+      padding: 0.85rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: rgba(24, 24, 27, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      border-top: none;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-back {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(167, 139, 250, 0.3) !important;
+    }
+
+    .btn-print {
+      color: #fff;
+      background: linear-gradient(135deg, #7C3AED, #A78BFA);
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
+    }
+
+    .toolbar a:hover,
+    .toolbar button:hover {
+      transform: translateY(-1px);
+    }
+
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 2.6rem 3rem;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 1.35rem;
+    }
+
+    h1 {
+      font-family: 'Oswald', 'Inter', sans-serif;
+      font-size: 2.45rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #000000;
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    .role-subtitle {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #4f46e5;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .contact-line {
+      font-size: 0.88rem;
+      color: #1f2937;
+    }
+
+    .contact-line a {
+      color: #111827;
+      text-decoration: none;
+    }
+
+    .contact-line a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      margin-top: 1.15rem;
+    }
+
+    h2 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #000000;
+      text-transform: uppercase;
+      border-bottom: 1.6px solid #111827;
+      padding-bottom: 0.22rem;
+      margin-bottom: 0.6rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: #1f2937;
+    }
+
+    .entry {
+      margin-bottom: 0.72rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: 0.92rem;
+    }
+
+    .entry-head strong {
+      color: #000;
+      font-weight: 700;
+    }
+
+    .entry-head .date {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #374151;
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      font-size: 0.89rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .entry-role {
+      font-size: 0.87rem;
+      color: #374151;
+      margin-bottom: 0.25rem;
+    }
+
+    ul {
+      margin-left: 1.25rem;
+      font-size: 0.89rem;
+      color: #1f2937;
+    }
+
+    li {
+      margin-bottom: 0.22rem;
+    }
+
+    .skills-group-title {
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: #111827;
+      margin-top: 0.3rem;
+      margin-bottom: 0.15rem;
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 1.5rem 1.35rem;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+      }
+
+      .entry-head {
+        flex-direction: column;
+        gap: 0.1rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .page {
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0.45in 0.55in;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="/" class="btn-back">← Back to Portfolio</a>
+    <button type="button" class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="page">
+    <header>
+      <h1>MARAPAKULA SHALEM RAJU</h1>
+      <div class="role-subtitle">Full Stack Developer</div>
+      <div class="contact-line">
+        Macherla, Narasaraopet, 522439 | <a href="tel:+917816041108">+91 7816041108</a><br />
+        <a href="mailto:shalemmarapakula96@gmail.com">shalemmarapakula96@gmail.com</a> |
+        <a href="https://www.linkedin.com/in/shalem-marapakula-62150a316" target="_blank" rel="noopener noreferrer">www.linkedin.com/in/shalem-marapakula-62150a316</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Professional Summary</h2>
+      <p>
+        Motivated and enthusiastic Computer Science Engineering student currently pursuing B.Tech with a strong passion for Full Stack Web Development. Skilled in creating responsive, user-friendly web applications using HTML, CSS, JavaScript, React.js, Node.js, Express.js, and MySQL. Eager to learn new skills, solve real-world problems, and contribute effectively in a collaborative environment while gaining practical industry experience.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span>Vignan’s Lara Institute of Technology &amp; Science</span>
+          <span class="date">May 2028</span>
+        </div>
+        <div class="entry-sub">Bachelor of Technology, Computer Science Engineering</div>
+        <p><strong>CGPA: 8.02</strong></p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span>MVR College of Engineering &amp; Technology</span>
+          <span class="date">May 2024</span>
+        </div>
+        <div class="entry-sub">Diploma in Computer Engineering</div>
+        <p><strong>PERCENTAGE: 85.4%</strong></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <strong>ONLINE RESUME BUILDER – RESUMY</strong>
+          <span class="date">March 2026 – May 2026</span>
+        </div>
+        <div class="entry-role">Full Stack Developer</div>
+        <ul>
+          <li>Worked as a <strong>Full Stack Developer</strong> on the Resumy Project, a resume-building web application using HTML, CSS, JavaScript, Node.js, and database integration.</li>
+          <li>Designed user-friendly pages for creating, editing, and managing resume details with a clean and responsive interface.</li>
+          <li>Implemented database connectivity to store user information and project improvements.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <strong>Ride Sharing Website – RideX</strong>
+          <span class="date">March 2026 – April 2026</span>
+        </div>
+        <div class="entry-role">Front-End Developer</div>
+        <ul>
+          <li>Worked as a <strong>Front-End Developer</strong> for an academic web application project.</li>
+          <li>Built responsive, user-friendly web pages using HTML, CSS, and JavaScript.</li>
+          <li>Improved navigation, layout, and overall user experience across devices.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="skills-group-title">Languages:</div>
+      <ul>
+        <li><strong>Advanced:</strong> Python, HTML, CSS</li>
+        <li><strong>Intermediate:</strong> JavaScript, Java</li>
+        <li><strong>Basic:</strong> C</li>
+      </ul>
+      <div class="skills-group-title">Tools:</div>
+      <ul>
+        <li>Windows</li>
+        <li>MS Office</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <ul>
+        <li>HTML5 — Great Learning</li>
+        <li>Web Development Internship — CodSoft</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Languages Known</h2>
+      <ul>
+        <li>Telugu</li>
+        <li>English</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
